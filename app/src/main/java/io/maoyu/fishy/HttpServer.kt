@@ -12,7 +12,7 @@ import java.net.Socket
 import java.net.URLDecoder
 
 /**
- * 只绑回环的迷你 HTTP 服务：静态资源从 assets/www 读，/api/* 转给引擎和短语库。
+ * 只绑回环的迷你 HTTP 服务：静态资源从 assets/www 读，API 路径转给引擎和短语库。
  * 故意不做 keep-alive，一个连接一个线程，前端并发量很小。
  * 猫羽bot
  */
