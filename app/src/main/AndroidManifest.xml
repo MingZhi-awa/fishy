@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- WebView 连 127.0.0.1 的回环服务也需要这个权限，没有它就 bind EPERM -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".FishyApp"
         android:allowBackup="true"
