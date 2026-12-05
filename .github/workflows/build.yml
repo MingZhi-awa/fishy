@@ -20,7 +20,15 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          SDKMANAGER=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n1)
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
+          if [ ! -d "$ANDROID_HOME/ndk" ]; then
+            "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "ndk;27.0.12077973"
+          fi
+          echo "NDK: $(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)"
 
       - name: Cache Stockfish
         id: sf-cache
