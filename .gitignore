@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+*.apk
+*.aab
+
+# Stockfish 可执行文件由 scripts/build-stockfish.sh 现场编译，不入库
+app/src/main/jniLibs/

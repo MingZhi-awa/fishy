@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Fishy" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#080A0F</item>
+        <item name="android:statusBarColor">#080A0F</item>
+        <item name="android:navigationBarColor">#080A0F</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#FF7AB8</item>
+    </style>
+</resources>

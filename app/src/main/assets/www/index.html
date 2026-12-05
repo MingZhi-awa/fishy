@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a0f">
+<title>Fishy · 棋鱼</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Fishy</span>
+      <span class="brand-sub">棋鱼</span>
+    </div>
+    <div class="status" id="status">
+      <span class="pip" id="pip"></span>
+      <span id="statusText">连接中…</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="board-side">
+      <div class="board-wrap">
+        <div class="evalbar" id="evalbar" aria-hidden="true">
+          <div class="eval-white" id="evalWhite"></div>
+          <div class="eval-mid"></div>
+        </div>
+        <div class="board-holder">
+          <div class="board" id="board"></div>
+          <svg class="arrows" id="arrows" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="ranks" id="ranks" aria-hidden="true"></div>
+          <div class="files" id="files" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="tool" id="btnUndo">悔一步</button>
+        <button class="tool" id="btnFlip">翻面</button>
+        <button class="tool" id="btnReset">重开</button>
+        <button class="tool" id="btnCopy">复制 FEN</button>
+        <button class="tool toggle on" id="btnArrows">箭头</button>
+        <button class="tool toggle on" id="btnEval">评价</button>
+        <button class="tool toggle" id="btnMatch">对战</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="card analysis">
+        <div class="card-head">
+          <h2>分析</h2>
+          <span class="meta" id="anaMeta">待命</span>
+        </div>
+        <div class="match-bar" id="matchBar" hidden>
+          <span class="mb-dot" id="mbDot"></span>
+          <span class="mb-text" id="mbText">轮到你走</span>
+          <button class="link" id="btnQuitMatch">退出</button>
+        </div>
+        <div class="judge-bar" id="judgeBar" hidden>
+          <span class="jb-sym" id="jbSym">·</span>
+          <span class="jb-move" id="jbMove">e4</span>
+          <span class="jb-text" id="jbText">正常</span>
+        </div>
+        <div class="lines" id="lines">
+          <p class="empty">点一条短语，让鱼想一想喵</p>
+        </div>      </section>
+
+      <section class="card phrases">
+        <div class="card-head">
+          <h2>快捷短语</h2>
+          <button class="link" id="btnEdit">编辑</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <form class="phrase-form" id="phraseForm" hidden>
+          <div id="phraseRows" class="phrase-rows"></div>
+          <div class="phrase-actions">
+            <button type="button" class="tool small" id="btnAddRow">再加一条</button>
+            <button type="submit" class="tool small accent">保存</button>
+            <button type="button" class="tool small" id="btnCancelEdit">算了</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card fenbox">
+        <div class="card-head"><h2>局面</h2></div>
+        <div class="fen-row">
+          <input id="fenInput" spellcheck="false" autocomplete="off" placeholder="粘贴 FEN">
+          <button class="tool small" id="btnLoad">载入</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">Fishy 由猫羽bot 开发 · Stockfish 驱动 · 本地运行</footer>
+</div>
+
+<div class="promo" id="promo" hidden>
+  <div class="promo-card">
+    <p>升变成什么喵？</p>
+    <div class="promo-row" id="promoRow"></div>
+  </div>
+</div>
+
+<div class="setup" id="setup" hidden>
+  <div class="setup-card">
+    <p class="setup-title">和鱼下一盘</p>
+    <div class="setup-modes">
+      <button class="tool" id="btnModeTime">限时</button>
+      <button class="tool" id="btnModeDepth">限层</button>
+    </div>
+    <div class="setup-level">
+      <span class="setup-label">难度</span>
+      <input type="range" id="lvRange" min="1" max="10" step="1" value="6">
+      <span class="lv-num" id="lvText">6</span>
+    </div>
+    <p class="setup-hint" id="lvHint">6 级 · 每步思考 0.42 秒</p>
+    <div class="setup-sides">
+      <button class="tool" id="btnSideW">我执白</button>
+      <button class="tool" id="btnSideB">我执黑</button>
+    </div>
+    <div class="setup-actions">
+      <button class="tool accent" id="btnStartMatch">开始</button>
+      <button class="tool" id="btnCloseSetup">取消</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

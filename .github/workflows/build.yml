@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cache Stockfish
+        id: sf-cache
+        uses: actions/cache@v4
+        with:
+          path: app/src/main/jniLibs
+          key: stockfish-sf_17.1-armv8-${{ hashFiles('scripts/build-stockfish.sh') }}
+
+      - name: Build Stockfish (arm64)
+        if: steps.sf-cache.outputs.cache-hit != 'true'
+        run: bash scripts/build-stockfish.sh
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: fishy-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

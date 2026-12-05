@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 鱼尾巴 -->
+    <path
+        android:fillColor="#2CE9D2"
+        android:pathData="M73,51l11,-7v16z" />
+    <!-- 兵的头 -->
+    <path
+        android:fillColor="#FF7AB8"
+        android:pathData="M43,35a11,11 0 1,0 22,0a11,11 0 1,0 -22,0z" />
+    <!-- 身体 -->
+    <path
+        android:fillColor="#FF7AB8"
+        android:pathData="M45,45h18l9,23h-36z" />
+    <!-- 底座 -->
+    <path
+        android:fillColor="#FF7AB8"
+        android:pathData="M35,68h38a4,4 0 0,1 0,8h-38a4,4 0 0,1 0,-8z" />
+    <!-- 眼睛 -->
+    <path
+        android:fillColor="#0B0F18"
+        android:pathData="M56,32a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0z" />
+</vector>
